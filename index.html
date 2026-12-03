@@ -70,6 +70,7 @@
   <main>
     <h1>¿Pones los precios de tus pasteles a ojo?</h1>
     <p class="sub">Calcula en 1 minuto, desde el celular, cuánto te cuesta de verdad cada pastel y cuánto cobrar para ganar.</p>
+    <button class="boton boton-precio" id="botonPrecioArriba" style="margin-bottom:28px">Quiero la mía · USD 19</button>
 
     <ul class="errores">
       <li>"Multiplico los ingredientes por 3"</li>
@@ -85,7 +86,7 @@
     </ol>
     <p class="destacado">Sin planillas de Excel. Sin suscripción. Pago único.</p>
 
-    <button class="boton" id="botonPrecio">Quiero la mía · USD 19</button>
+    <button class="boton boton-precio" id="botonPrecio">Quiero la mía · USD 19</button>
     <p class="nota">Funciona en cualquier celular o computadora.</p>
   </main>
 
@@ -131,9 +132,12 @@
     document.getElementById('origen').value = location.search;
 
     // 1) Tocó el botón con el precio: esta es la señal más importante del test
-    document.getElementById('botonPrecio').addEventListener('click', () => {
-      contar('click-precio');
-      modal.classList.add('visible');
+    // Hay dos botones con el precio (arriba y abajo): los dos cuentan como click-precio
+    document.querySelectorAll('.boton-precio').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        contar('click-precio');
+        modal.classList.add('visible');
+      });
     });
 
     document.getElementById('cerrar').addEventListener('click', () => {
