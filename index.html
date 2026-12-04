@@ -31,7 +31,7 @@
       color: var(--texto);
       line-height: 1.5;
     }
-    main { max-width: 560px; margin: 0 auto; padding: 32px 16px 48px; }
+    main { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
     h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 12px; }
     .sub { font-size: 1.15rem; color: var(--suave); margin: 0 0 28px; }
     .errores { list-style: none; padding: 0; margin: 0 0 28px; }
@@ -64,12 +64,19 @@
     }
     .cerrar { background: none; border: 0; color: var(--suave); margin-top: 8px; cursor: pointer; width: 100%; }
     .oculto { display: none; }
+    .portada { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; margin: 0 0 16px; }
+    .portada img { display: block; width: 100%; height: auto; border-radius: 16px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>¿Pones los precios de tus pasteles a ojo?</h1>
-    <p class="sub">Calcula en 1 minuto, desde el celular, cuánto te cuesta de verdad cada pastel y cuánto cobrar para ganar.</p>
+    <!-- Portada: toda la imagen funciona como botón y abre la ventana del mail -->
+    <button class="portada boton-precio" id="botonImagen" aria-label="Quiero la mía, USD 19">
+      <img src="portada.jpg" width="1122" height="1402"
+           alt="¿Pones los precios de tus pasteles a ojo? Calcula en 1 minuto cuánto te cuesta cada pastel y cuánto cobrar para ganar. Quiero la mía, USD 19.">
+    </button>
+
+    <!-- Botón real, por si alguien no se da cuenta de que la imagen se toca -->
     <button class="boton boton-precio" id="botonPrecioArriba">Quiero la mía · USD 19</button>
     <p class="nota" style="margin-bottom:28px">Funciona en cualquier celular o computadora.</p>
 
@@ -131,7 +138,7 @@
     document.getElementById('origen').value = location.search;
 
     // 1) Tocó el botón con el precio: esta es la señal más importante del test
-    // Botón con el precio: cuenta como click-precio
+    // La imagen y el botón cuentan como el mismo evento: click-precio
     document.querySelectorAll('.boton-precio').forEach((boton) => {
       boton.addEventListener('click', () => {
         contar('click-precio');
